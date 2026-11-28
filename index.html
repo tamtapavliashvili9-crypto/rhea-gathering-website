@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RHEA Gathering</title>
+<meta name="description" content="RHEA Gathering — a curated electronic gathering in nature. 48 hours. Two stages. One continuous journey. Saguramo, Georgia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="styles.css?v=1794891320">
+</head>
+<body>
+
+<!-- ============ SPHERE ============ -->
+<main class="stage" id="stage" aria-label="RHEA — drag to explore">
+  <div class="sphere" id="sphere"></div>
+  <div class="vignette"></div>
+</main>
+
+<!-- ============ FLOATING PILL ============ -->
+<header class="pill" id="pill">
+  <a class="pill__brand" href="#/" id="brand" aria-label="RHEA home">
+    <img class="pill__logo pill__logo--w" src="assets/rhea-logo.svg" alt="RHEA">
+    <img class="pill__logo pill__logo--b" src="assets/rhea-logo-black.svg" alt="" aria-hidden="true">
+    <span class="pill__word">Gathering</span>
+  </a>
+  <a class="pill__link" href="#/info" data-i18n="nav.about">About</a>
+  <button class="pill__btn" id="menuBtn" aria-label="Open edition" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- ============ SIDE TIMELINE ============ -->
+<nav class="timeline" id="timeline" aria-label="Editions"></nav>
+
+<!-- bottom dock -->
+<div class="dock" id="dock">
+  <span class="dock__hint" data-i18n="dock.hint">Drag to explore</span>
+  <a class="dock__icon" data-link="instagram" href="https://www.instagram.com/rhea_gathering/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></a>
+  <a class="dock__icon" data-link="facebook" href="https://www.facebook.com/1045247528678806" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z"/></svg></a>
+  <a class="dock__cta" id="dockCta" href="#/2027/tickets"><span data-i18n="dock.tickets">Tickets</span> ↗</a>
+</div>
+
+<!-- ============ PANEL ============ -->
+<section class="panel" id="panel" aria-hidden="true">
+  <div class="panel__scroll" id="panelScroll">
+
+    <!-- ===== EDITION VIEW (per year) ===== -->
+    <div class="panel__inner view" id="viewEdition">
+      <div class="panel__cover" id="edCover"><span class="cover__ph" id="edCoverPh">2026</span></div>
+      <div class="panel__top">
+        <div>
+          <span class="chip" id="edStatus">Archive</span>
+          <h1 class="title" id="edTitle">RHEA<br>2026</h1>
+        </div>
+        <button class="lang" data-lang aria-label="Switch language"><span data-l="en">EN</span><span data-l="ka">ქა</span></button>
+      </div>
+      <p class="meta"><span id="edDates"></span> · <span id="edPlace"></span> 🇬🇪</p>
+      <nav class="links" id="edLinks"></nav>
+
+      <section class="block" id="ed-lineup">
+        <h2 class="block__h" data-i18n="h.lineup">Lineup</h2>
+        <ul class="lineup" id="edLineup"></ul>
+        <p class="soon" id="edLineupSoon" hidden data-i18n="lineup.soon">Lineup announced soon.</p>
+      </section>
+
+      <section class="block" id="ed-timetable" hidden>
+        <h2 class="block__h" data-i18n="h.timetable">Timetable</h2>
+        <button class="timetable" id="edTimetable" aria-label="Open timetable"></button>
+      </section>
+
+      <section class="block" id="ed-videos">
+        <h2 class="block__h" data-i18n="h.videos">Videos</h2>
+        <div class="videos" id="edVideos"></div>
+        <p class="soon" id="edVideosSoon" hidden data-i18n="videos.soon">Videos from this edition will appear here.</p>
+      </section>
+
+      <section class="block" id="ed-tickets">
+        <h2 class="block__h" data-i18n="nav.tickets">Tickets</h2>
+        <p class="muted" data-i18n="tickets.lead">Personal, verified passes. Each ticket is linked to its holder and delivered as a secure QR code.</p>
+        <div class="tiers" id="tiers"></div>
+      </section>
+
+      <section class="block"><h2 class="block__h" data-i18n="h.follow">Follow RHEA</h2>
+      <div class="social">
+        <a data-link="instagram" href="https://www.instagram.com/rhea_gathering/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg><span>Instagram</span><i>↗</i></a>
+        <a data-link="facebook" href="https://www.facebook.com/1045247528678806" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z"/></svg><span>Facebook</span><i>↗</i></a>
+        <a class="social__wide" data-link="community" href="https://www.facebook.com/groups/rheacommunity/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="9.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5M14.5 15.2c.8-.5 1.6-.7 2.5-.7 2.2 0 3.8 1.3 4.3 3.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span><span data-i18n="j3.t">RHEA Community</span><small data-i18n="comm.d">Private Facebook group — transport, accommodation and info updates</small></span><i>↗</i></a>
+      </div></section>
+
+      <nav class="ed-nav" id="edNav"></nav>
+    </div>
+
+    <!-- ===== ABOUT VIEW (general info) ===== -->
+    <div class="panel__inner view" id="viewInfo" hidden>
+      <div class="panel__cover" id="infoCover"><span class="cover__ph">RHEA</span></div>
+      <div class="panel__top">
+        <h1 class="title" data-i18n="about.title">About RHEA</h1>
+        <button class="lang" data-lang aria-label="Switch language"><span data-l="en">EN</span><span data-l="ka">ქა</span></button>
+      </div>
+      <p class="meta" data-i18n="about.tag">A curated electronic gathering in nature.</p>
+
+      <div class="prose">
+        <p data-i18n="about.p1">RHEA is a 48-hour electronic gathering in nature. Two stages, one continuous journey — local heroes and international headliners pass the energy from one to the next, from dusk to dawn and back again. The first cycle took place on Anaklia Island in 2026; in 2027 RHEA moves to Saguramo.</p>
+        <p data-i18n="about.p2">The name comes from Rhea, the Titan mother of gods in Greek mythology — the force of flow, birth and eternal return. That idea shapes everything: RHEA is not a line-up of separate shows but one cycle.</p>
+      </div>
+
+      <ul class="facts">
+        <li><b>48+</b><span data-i18n="f.h">hours</span></li>
+        <li><b>2</b><span data-i18n="f.s">stages</span></li>
+        <li><b id="artistCount">30</b><span data-i18n="f.a">artists in 2026</span></li>
+        <li><b>6–7K</b><span data-i18n="f.g">guests</span></li>
+      </ul>
+
+      <section class="block" id="info-cycle">
+        <h2 class="block__h" data-i18n="h.cycle">The Energy Cycle</h2>
+        <p class="muted block__lead" data-i18n="cycle.lead">Every set has its place. Every transition has its purpose. The weekend moves through four phases.</p>
+        <ol class="cycle">
+          <li><span>I</span><div><b data-i18n="p1.t">Awakening</b><p data-i18n="p1.d">Friday night. Deep, hypnotic, patient.</p></div></li>
+          <li><span>II</span><div><b data-i18n="p2.t">Ascent</b><p data-i18n="p2.d">Grooves tighten, the tempo climbs.</p></div></li>
+          <li><span>III</span><div><b data-i18n="p3.t">Peak</b><p data-i18n="p3.d">Headliner territory under the night sky.</p></div></li>
+          <li><span>IV</span><div><b data-i18n="p4.t">Release</b><p data-i18n="p4.d">Sunrise over the sea, then the closing pool afterparty.</p></div></li>
+        </ol>
+      </section>
+
+      <section class="block" id="info-place">
+        <h2 class="block__h" data-i18n="h.place">The place</h2>
+        <div class="cards">
+          <div><b data-i18n="c0.t">2027 · Saguramo</b><p data-i18n="c0.d">The former Institute of Space Structures in Saguramo, near Mtskheta. Directions and transfers are shared with ticket holders.</p></div>
+          <div><b data-i18n="c00.t">2026 · Anaklia Island</b><p data-i18n="c00.d">The first cycle: Kundzuli, Zugdidi municipality — where the river meets the Black Sea.</p></div>
+          <div><b data-i18n="c5.t">Getting there</b><p data-i18n="c5.d">Transfers, accommodation guides and arrival tips are shared in the RHEA Community.</p></div>
+          <div><b data-i18n="c3.t">Closing pool afterparty</b><p data-i18n="c3.d">At Universe Studio, our official hospitality partner.</p></div>
+          <div><b data-i18n="c4.t">Food &amp; drink</b><p data-i18n="c4.d">Curated food, coffee and cocktail concepts with Bar Academy.</p></div>
+        </div>
+      </section>
+
+      <section class="block" id="info-editions">
+        <h2 class="block__h" data-i18n="h.editions">Editions</h2>
+        <div class="rows" id="infoEditions"></div>
+      </section>
+
+      <section class="block" id="info-join">
+        <h2 class="block__h" data-i18n="h.join">Join</h2>
+        <div class="rows">
+          <a href="#" data-link="volunteer"><span><b data-i18n="j1.t">Volunteers</b><small data-i18n="j1.d">Two multipasses, transport, a behind-the-scenes experience.</small></span><i>↗</i></a>
+          <a href="#" data-link="vendors"><span><b data-i18n="j2.t">Food &amp; beverage vendors</b><small data-i18n="j2.d">In collaboration with Bar Academy.</small></span><i>↗</i></a>
+          <a href="#" data-link="community"><span><b data-i18n="j3.t">RHEA Community</b><small data-i18n="j3.d">Transport, accommodation, updates.</small></span><i>↗</i></a>
+        </div>
+      </section>
+
+      <section class="block" id="info-faq">
+        <h2 class="block__h">FAQ</h2>
+        <div class="acc">
+          <details><summary data-i18n="q1">Where is RHEA?</summary><p data-i18n="a1">RHEA 2027 takes place at the former Institute of Space Structures in Saguramo, near Mtskheta. Directions and transfers are sent to ticket holders.</p></details>
+          <details><summary data-i18n="q2">Is my ticket personal?</summary><p data-i18n="a2">Yes. Every ticket is issued to a named, verified holder. Your ID is checked together with the QR code at the entrance.</p></details>
+          <details><summary data-i18n="q3">Can I transfer my ticket?</summary><p data-i18n="a3">Name changes are possible from your ticket account until the transfer deadline.</p></details>
+          <details><summary data-i18n="q4">Is there an age limit?</summary><p data-i18n="a4">RHEA is 18+. Valid ID is required at entry.</p></details>
+        </div>
+      </section>
+
+      <section class="block" id="info-follow">
+        <h2 class="block__h" data-i18n="h.follow">Follow RHEA</h2>
+        <div class="social">
+        <a data-link="instagram" href="https://www.instagram.com/rhea_gathering/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg><span>Instagram</span><i>↗</i></a>
+        <a data-link="facebook" href="https://www.facebook.com/1045247528678806" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z"/></svg><span>Facebook</span><i>↗</i></a>
+        <a class="social__wide" data-link="community" href="https://www.facebook.com/groups/rheacommunity/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="9.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5M14.5 15.2c.8-.5 1.6-.7 2.5-.7 2.2 0 3.8 1.3 4.3 3.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span><span data-i18n="j3.t">RHEA Community</span><small data-i18n="comm.d">Private Facebook group — transport, accommodation and info updates</small></span><i>↗</i></a>
+      </div>
+      </section>
+
+      <section class="block" id="info-contact">
+        <h2 class="block__h" data-i18n="h.contact">Contact &amp; partners</h2>
+        <div class="kv" id="infoContact"></div>
+      </section>
+
+      <footer class="foot">
+        <span>© <span id="year"></span> RHEA Gathering</span>
+        <a href="#" data-i18n="foot.terms">Terms &amp; Privacy</a>
+      </footer>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lb" id="lb" aria-hidden="true">
+  <button class="lb__x" id="lbClose" aria-label="Close">
+    <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <div class="lb__card" id="lbCard"></div>
+</div>
+
+<!-- ============ APPLY → REVIEW → PAY (demo) ============ -->
+<dialog class="modal" id="checkout">
+  <button class="modal__x" data-close aria-label="Close">×</button>
+  <div class="steps" id="steps"><span class="is-on"></span><span></span><span></span><span></span><span></span></div>
+  <p class="demo" data-i18n="co.demo">Demo — no real payment, data stays in this browser</p>
+
+  <!-- 1. passes -->
+  <section class="step is-on" data-step="1">
+    <h3 data-i18n="co.s1">Apply for passes</h3>
+    <p class="muted small" data-i18n="co.s1d">RHEA tickets are personal. Every guest is reviewed by our face control before payment.</p>
+    <div class="co-row" id="coTier"></div>
+    <div class="co-row">
+      <span data-i18n="co.qty">Guests</span>
+      <div class="qty"><button type="button" id="qMinus">−</button><b id="qVal">1</b><button type="button" id="qPlus">+</button></div>
+    </div>
+    <p class="muted small" data-i18n="co.limit">Max 4 guests per application.</p>
+    <div class="co-row co-total"><span data-i18n="co.total">Total if approved</span><b id="coTotal">—</b></div>
+    <ol class="how">
+      <li data-i18n="how.1">Fill in each guest's details, profile and selfie</li>
+      <li data-i18n="how.2">Our team reviews the application</li>
+      <li data-i18n="how.3">Approved guests get a payment link by SMS and email</li>
+    </ol>
+    <button class="btn" data-next><span data-i18n="co.next">Continue</span></button>
+  </section>
+
+  <!-- 2. guests -->
+  <section class="step" data-step="2">
+    <h3 data-i18n="co.s2">Guest details</h3>
+    <p class="muted small" data-i18n="co.s2d">Every guest must be 18+. The same ID is checked at the entrance.</p>
+    <form id="holdersForm" novalidate>
+      <div id="holders"></div>
+      <label class="field"><span data-i18n="co.email">Email</span><input type="email" name="email" required autocomplete="email"></label>
+      <label class="field"><span data-i18n="co.phone">Mobile phone (SMS verification)</span><input type="tel" name="phone" required placeholder="+995 5XX XX XX XX" autocomplete="tel"></label>
+      <label class="check"><input type="checkbox" name="review" required> <span data-i18n="co.review">I agree that RHEA reviews the profiles and selfies above. Data is deleted after the event.</span></label>
+      <label class="check"><input type="checkbox" name="terms" required> <span data-i18n="co.terms">I accept the terms and the privacy policy</span></label>
+      <p class="form-err" id="holdersErr"></p>
+      <button class="btn" type="submit"><span data-i18n="co.sendcode">Send verification code</span></button>
+    </form>
+  </section>
+
+  <!-- 3. phone -->
+  <section class="step" data-step="3">
+    <h3 data-i18n="co.s3">Verify your phone</h3>
+    <p class="muted small"><span data-i18n="co.s3d">Enter the 4-digit code sent to</span> <b id="otpPhone"></b></p>
+    <div class="otp" id="otp">
+      <input inputmode="numeric" maxlength="1" aria-label="digit 1"><input inputmode="numeric" maxlength="1" aria-label="digit 2"><input inputmode="numeric" maxlength="1" aria-label="digit 3"><input inputmode="numeric" maxlength="1" aria-label="digit 4">
+    </div>
+    <p class="muted small center"><span data-i18n="co.democode">Demo code:</span> <b id="demoCode"></b></p>
+    <p class="form-err center" id="otpErr"></p>
+    <button class="btn" id="otpBtn"><span data-i18n="co.submit">Verify &amp; submit application</span></button>
+  </section>
+
+  <!-- 4. status -->
+  <section class="step" data-step="4">
+    <h3 id="stTitle">Application received</h3>
+    <p class="muted small" id="stText"></p>
+    <div class="appid"><span data-i18n="st.id">Application</span><b id="stId"></b></div>
+    <div class="guests" id="stGuests"></div>
+    <button class="btn" id="stPay" hidden></button>
+    <div class="demo-tools">
+      <a class="btn btn--ghost" id="stAdmin" href="admin.html" target="_blank" rel="noopener"><span data-i18n="st.admin">Open face control (demo) ↗</span></a>
+      <button class="btn btn--ghost" id="stRefresh"><span data-i18n="st.refresh">Refresh status</span></button>
+    </div>
+  </section>
+
+  <!-- 5. pay → tickets -->
+  <section class="step" data-step="5">
+    <div id="payStage">
+      <h3 data-i18n="co.s4">Payment</h3>
+      <p class="muted small"><span data-i18n="co.s4d">Approved guests:</span> <b id="payCount"></b> · <b id="payTotal"></b></p>
+      <div class="pay-opts">
+        <button class="pay">Bank of Georgia <i>↗</i></button>
+        <button class="pay">TBC Bank <i>↗</i></button>
+        <button class="pay">Visa / Mastercard <i>↗</i></button>
+      </div>
+    </div>
+    <div id="ticketStage" hidden>
+      <h3 data-i18n="co.done">You're in.</h3>
+      <div class="eticket" id="eticket"></div>
+      <p class="muted small" data-i18n="co.sent">Tickets have also been sent to your email.</p>
+    </div>
+  </section>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="config.js?v=1794891320"></script>
+<script src="store.js?v=1794891320"></script>
+<script src="app.js?v=1794891320"></script>
+</body>
+</html>
