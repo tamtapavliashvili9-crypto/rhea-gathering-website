@@ -26,7 +26,7 @@ window.RHEA = {
     2027: {
       status: "upcoming",
       dates: { en: "23–24–25 July 2027", ka: "23–24–25 ივლისი, 2027" },
-      place: { en: "Saguramo · Former Institute of Space Structures", ka: "საგურამო · ყოფილი კოსმოსური ნაგებობების ინსტიტუტი" },
+      place: { en: "Location TBA", ka: "ლოკაცია მალე" },   // hidden for now; was: Saguramo · Former Institute of Space Structures
       cover: "assets/rhea-logo.svg",
       lineup: [],                                 // empty = "Lineup announced soon"
       videos: [],
