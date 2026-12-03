@@ -321,7 +321,7 @@ function contentItems(){
   const n = lineupOf(year).length;
   const infos = [
     { type: "info", top: "RHEA", big: String(year), small: e.dates ? L(e.dates) : t("_dates_soon"), href: `#/${year}` },
-    up ? { type: "info", dark: true, top: t("_tickets"), big: t("_get") + " ↗", small: "rhea.ge · tkt.ge", href: `#/${year}/tickets` }
+    up ? { type: "info", dark: true, top: t("_tickets"), big: t("_get") + " ↗", small: "rheagathering.com", href: `#/${year}/tickets` }
        : { type: "info", dark: true, top: t("_videos"), big: `${t("_watch")} ${year} ↗`, small: `${(e.videos || []).length} ${t("_videos").toLowerCase()}`, href: `#/${year}/videos` },
     { type: "info", top: t("_lineup"), big: n ? `${n} ${t("_artists")}` : t("_tba"), small: t("_more") + " ↗", href: `#/${year}/lineup` },
     { type: "info", dark: true, top: "RHEA", big: t("_about") + " ↗", small: t("_hours"), href: "#/info" },
@@ -452,13 +452,14 @@ let rT; addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(bui
 function renderTiers(){
   const box = $("#tiers"); box.replaceChildren();
   C.tiers.forEach(tr => {
-    const on = tr.status === "on";
+    const closed = tr.status === "on" && C.salesOpen === false;   // online sales not live yet
+    const on = tr.status === "on" && !closed;
     const row = document.createElement("div");
     row.className = "tier" + (on ? " tier--on" : tr.status === "door" ? " tier--door" : " tier--off");
     row.innerHTML = `<div class="tier__head"><div class="tier__name"><b></b><small></small></div><span class="tier__state"></span></div><div class="tier__passes"></div>`;
     $(".tier__name b", row).textContent = L(tr.name);
     $(".tier__name small", row).textContent = L(tr.note) || "";
-    $(".tier__state", row).textContent = on ? t("_onsale") : tr.status === "soldout" ? t("_soldout") : tr.status === "door" ? t("_door") : t("_soon");
+    $(".tier__state", row).textContent = closed ? t("_soon") : on ? t("_onsale") : tr.status === "soldout" ? t("_soldout") : tr.status === "door" ? t("_door") : t("_soon");
     tr.passes.forEach(ps => {
       const r = document.createElement("div"); r.className = "pass";
       r.innerHTML = `<span class="pass__name"></span><span class="pass__price">${ps.price} ${C.currency}</span>`;
@@ -469,6 +470,9 @@ function renderTiers(){
           id: `${tr.id}-${ps.id}`, price: ps.price,
           name: { en: `${tr.name.en} · ${ps.name.en}`, ka: `${tr.name.ka} · ${ps.name.ka}` }
         }));
+        r.append(btn);
+      } else if(closed){
+        const btn = document.createElement("button"); btn.className = "tier__btn"; btn.disabled = true; btn.textContent = t("_soon");
         r.append(btn);
       }
       $(".tier__passes", row).append(r);
