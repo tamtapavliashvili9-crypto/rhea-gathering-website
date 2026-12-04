@@ -614,7 +614,8 @@ $$(".pay").forEach(b => b.addEventListener("click", () => {
   const a = S.get(appId); S.markPaid(appId);
   const box = $("#eticket"); box.innerHTML = "";
   a.holders.filter(h => h.status === "approved").forEach(h => {
-    const id = "RHEA-" + Math.random().toString(36).slice(2,8).toUpperCase();
+    const id = h.ticket || "RHEA-" + Math.random().toString(36).slice(2,8).toUpperCase();
+    if(!h.ticket) S.setTicket(appId, a.holders.indexOf(h), id);
     const one = document.createElement("div"); one.className = "eticket__one";
     const qr = document.createElement("div"); qr.className = "eticket__qr";
     const info = document.createElement("div");

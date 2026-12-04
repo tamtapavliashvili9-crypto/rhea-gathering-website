@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RHEA Gate</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Noto+Sans+Georgian:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#141414;--card:#1c1c1c;--card2:#232323;--ink:#f4f3f1;--muted:#9a9894;--line:rgba(244,243,241,.1);--red:#e06c66;--green:#7cc58a;--amber:#e0b04a}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:"DM Sans","Noto Sans Georgian","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;font-size:15px}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.top{position:sticky;top:0;z-index:5;background:rgba(20,20,20,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 16px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700}
+.brand img{height:20px}
+.brand small{color:var(--muted);font-weight:500}
+.demo{font-size:.7rem;font-weight:600;padding:4px 8px;border-radius:7px;background:rgba(255,255,255,.08);color:#cfcdc9}
+.who{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.who label{font-size:.75rem;color:var(--muted)}
+.sel,.inp{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-width:0}
+.sel:focus,.inp:focus{outline:2px solid rgba(244,243,241,.4)}
+.tabs{display:flex;gap:4px;padding:0 12px 10px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;padding:9px 14px;border-radius:10px;font-weight:600;font-size:.88rem;color:var(--muted);background:rgba(255,255,255,.04)}
+.tabs button.on{background:var(--ink);color:#141414}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 90px}
+.view{display:none}.view.on{display:block}
+h2{font-size:1.3rem;letter-spacing:-.01em;margin-bottom:4px}
+.lead{color:var(--muted);font-size:.88rem;margin-bottom:16px;max-width:640px}
+.box{background:var(--card);border-radius:18px;padding:16px;margin-bottom:14px}
+.box h3{font-size:.95rem;margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.form{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f{display:grid;gap:5px}
+.f>span{font-size:.75rem;color:var(--muted);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:9px 12px;border-radius:10px;background:var(--card2);border:1px solid var(--line);font-weight:600;font-size:.88rem}
+.chip.on{background:var(--ink);color:#141414;border-color:var(--ink)}
+.chip[disabled]{opacity:.35;pointer-events:none}
+.btn{padding:12px 16px;border-radius:12px;font-weight:700;background:var(--ink);color:#141414;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:rgba(255,255,255,.07);color:var(--ink)}
+.btn.red{background:rgba(224,108,102,.14);color:var(--red)}
+.btn.green{background:var(--green);color:#10210f}
+.btn[disabled]{opacity:.35;pointer-events:none}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btns .btn{flex:1}
+.note{font-size:.8rem;color:var(--muted)}
+.msg{padding:12px 14px;border-radius:12px;font-weight:600;font-size:.9rem;margin-top:10px}
+.msg.ok{background:rgba(124,197,138,.14);color:var(--green)}
+.msg.no{background:rgba(224,108,102,.14);color:var(--red)}
+.msg.warn{background:rgba(224,176,74,.14);color:var(--amber)}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{color:var(--muted);font-weight:600;font-size:.75rem}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;padding:3px 7px;border-radius:6px;background:rgba(255,255,255,.08)}
+.tag.ok{background:rgba(124,197,138,.16);color:var(--green)}
+.tag.no{background:rgba(224,108,102,.16);color:var(--red)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle;margin-right:5px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border-radius:16px;padding:14px}
+.stat b{display:block;font-size:1.6rem;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat span{font-size:.78rem;color:var(--muted)}
+.meter{height:6px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;background:var(--ink)}
+.list{display:grid;gap:8px}
+.item{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;background:var(--card2)}
+.item .grow{flex:1;min-width:0}
+.item b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item small{color:var(--muted);font-size:.78rem}
+.result{border-radius:18px;padding:20px;text-align:center;margin-top:12px}
+.result.ok{background:rgba(124,197,138,.14)}
+.result.no{background:rgba(224,108,102,.14)}
+.result .big{font-size:2.4rem;line-height:1}
+.result b{display:block;font-size:1.2rem;margin-top:8px}
+.result p{color:var(--muted);font-size:.88rem;margin-top:4px}
+video{width:100%;max-height:300px;border-radius:14px;background:#000;object-fit:cover}
+dialog{margin:auto;border:0;border-radius:20px;background:var(--card);color:var(--ink);padding:20px;max-width:min(360px,calc(100vw - 32px));width:100%}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.qr{background:#fff;border-radius:14px;padding:14px;display:grid;place-items:center;margin:12px 0}
+.empty{color:var(--muted);padding:20px;text-align:center;font-size:.9rem}
+@media (max-width:520px){.row{grid-template-columns:1fr}.who{margin-left:0;width:100%}.who .sel{flex:1}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <div class="brand"><img src="assets/rhea-logo.svg" alt="RHEA"><small>Gate</small></div>
+    <span class="demo">დემო · მონაცემები მხოლოდ ამ ბრაუზერშია</span>
+    <div class="who">
+      <label for="me">მე ვარ</label><select id="me" class="sel"></select>
+      <label for="today">დღე</label><select id="today" class="sel"></select>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-v="fc" class="on">Face control</button>
+    <button data-v="cash">სალარო</button>
+    <button data-v="inv">ინვაითები</button>
+    <button data-v="scan">შესასვლელი</button>
+    <button data-v="dash">პანელი</button>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- FACE CONTROL -->
+  <section class="view on" id="v-fc">
+    <h2>Face control</h2>
+    <p class="lead">კარზე მოსული სტუმარი ჯერ აქ გადის — გადახდამდე. სალარო ბილეთს მხოლოდ დამტკიცებულს მიჰყიდის.</p>
+    <div class="grid2">
+      <form class="box form" id="fcForm" autocomplete="off">
+        <h3>ახალი სტუმარი</h3>
+        <label class="f"><span>სახელი და გვარი</span><input class="inp" name="name" required></label>
+        <div class="row">
+          <label class="f"><span>ID-ის ბოლო 4 ციფრი</span><input class="inp" name="last4" required inputmode="numeric" pattern="\d{4}" maxlength="4" placeholder="0000"></label>
+          <label class="f"><span>დაბადების წელი</span><input class="inp" name="year" required inputmode="numeric" pattern="\d{4}" maxlength="4" placeholder="2000"></label>
+        </div>
+        <div id="fcWarn"></div>
+        <div class="btns">
+          <button class="btn green" name="ok" value="ok">✓ დამტკიცება</button>
+          <button class="btn red" name="no" value="no">✕ უარი</button>
+        </div>
+      </form>
+      <div class="box">
+        <h3>ბოლო გადაწყვეტილებები</h3>
+        <div class="list" id="fcList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASHIER -->
+  <section class="view" id="v-cash">
+    <h2>სალარო</h2>
+    <p class="lead">მოძებნე Face control-ის მიერ დამტკიცებული სტუმარი, აირჩიე პასი და გადახდა, დაასკანერე სამაჯური.</p>
+    <div class="grid2">
+      <form class="box form" id="saleForm" autocomplete="off">
+        <h3>1 · სტუმარი</h3>
+        <label class="f"><span>ID-ის ბოლო 4 ციფრი ან სახელი</span><input class="inp" id="saleFind" placeholder="მაგ. 4821"></label>
+        <div class="list" id="saleHits"></div>
+        <h3 style="margin-top:6px">2 · პასი</h3>
+        <div class="chips" id="salePass"></div>
+        <p class="note" id="saleCap"></p>
+        <h3 style="margin-top:6px">3 · გადახდა</h3>
+        <div class="chips" id="saleMethod">
+          <button type="button" class="chip on" data-m="cash">ნაღდი</button>
+          <button type="button" class="chip" data-m="card">ბარათი</button>
+        </div>
+        <label class="f" id="receiptF" hidden><span>POS ჩეკის ნომერი</span><input class="inp" id="saleReceipt" inputmode="numeric" placeholder="ტერმინალის ჩეკიდან"></label>
+        <h3 style="margin-top:6px">4 · სამაჯური</h3>
+        <label class="f"><span>სამაჯურის ნომერი (დაასკანერე ან ჩაწერე)</span><input class="inp" id="saleBand" placeholder="F-0001"></label>
+        <div id="saleMsg"></div>
+        <button class="btn" id="saleBtn" disabled>გაყიდვა</button>
+      </form>
+      <div class="box">
+        <h3 id="myTitle">ჩემი ცვლა</h3>
+        <div class="stats" id="myStats"></div>
+        <div class="list" id="mySales"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INVITES -->
+  <section class="view" id="v-inv">
+    <h2>ინვაითები</h2>
+    <p class="lead">შეიყვანე წინასწარ. თითოეული იღებს პირად QR-ს; შესასვლელში მხოლოდ დასკანერდება. ყველა მომწვევს თავისი ლიმიტი აქვს.</p>
+    <div class="grid2">
+      <form class="box form" id="invForm" autocomplete="off">
+        <h3>ახალი ინვაითი</h3>
+        <label class="f"><span>სახელი და გვარი</span><input class="inp" name="name" required></label>
+        <div class="row">
+          <label class="f"><span>ტელეფონი ან მეილი</span><input class="inp" name="contact"></label>
+          <label class="f"><span>ID-ის ბოლო 4 ციფრი</span><input class="inp" name="last4" inputmode="numeric" pattern="\d{4}" maxlength="4"></label>
+        </div>
+        <div class="row">
+          <label class="f"><span>კატეგორია</span><select class="sel" name="cat" id="invCat"></select></label>
+          <label class="f"><span>ვინ იწვევს</span><select class="sel" name="by" id="invBy"></select></label>
+        </div>
+        <label class="f"><span>მოქმედებს</span><select class="sel" name="days" id="invDays"></select></label>
+        <div id="invMsg"></div>
+        <button class="btn">დამატება + QR</button>
+        <details>
+          <summary class="note" style="cursor:pointer">ბევრის ერთად ჩასმა (Excel / Google Sheet)</summary>
+          <p class="note" style="margin:8px 0">ერთი სტრიქონი = ერთი სტუმარი: <b>სახელი, ტელეფონი, ID ბოლო 4, კატეგორია, მომწვევი, დღე</b> (დღე: all / fri / sat / sun)</p>
+          <textarea class="inp" id="invBulk" rows="4" style="width:100%" placeholder="ნინო ბერიძე, 555123456, 4821, პრესა, RHEA team, all"></textarea>
+          <button type="button" class="btn ghost" id="invBulkBtn" style="margin-top:8px;width:100%">სიის ჩასმა</button>
+        </details>
+      </form>
+      <div class="box">
+        <h3>ლიმიტები</h3>
+        <div class="list" id="invQuota"></div>
+      </div>
+    </div>
+    <div class="box">
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
+        <h3 style="margin:0">სია</h3>
+        <input class="inp" id="invSearch" placeholder="ძებნა…" style="margin-left:auto;min-width:180px">
+      </div>
+      <div class="scroll"><table><thead><tr><th>სტუმარი</th><th>კატეგორია</th><th>მომწვევი</th><th>დღე</th><th>სტატუსი</th><th></th></tr></thead><tbody id="invRows"></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- SCANNER -->
+  <section class="view" id="v-scan">
+    <h2>შესასვლელი</h2>
+    <p class="lead">დაასკანერე ონლაინ ბილეთის ან ინვაითის QR, ან სამაჯური ხელახალი შესვლისას. სისტემა ამოწმებს: ნამდვილია, დღევანდელ დღეს მოქმედებს, უკვე არ გამოუყენებიათ.</p>
+    <div class="grid2">
+      <div class="box form">
+        <video id="cam" playsinline muted hidden></video>
+        <button class="btn ghost" id="camBtn" type="button">📷 კამერით სკანირება</button>
+        <p class="note" id="camNote"></p>
+        <form id="scanForm" class="form" autocomplete="off">
+          <label class="f"><span>ან ჩაწერე კოდი</span><input class="inp" id="scanCode" placeholder="RHEA-… / INV-… / F-0001" autocapitalize="characters"></label>
+          <button class="btn">შემოწმება</button>
+        </form>
+        <div id="scanOut"></div>
+      </div>
+      <div class="box">
+        <h3>ბოლო შესვლები</h3>
+        <div class="list" id="scanLog"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section class="view" id="v-dash">
+    <h2>პანელი</h2>
+    <p class="lead">ყველაფერი რეალურ დროში: ტევადობა დღეების მიხედვით, შემოსავალი, მოლარეები, face control და ინვაითები.</p>
+    <div class="stats" id="dTop"></div>
+    <div class="box"><h3>ტევადობა დღეების მიხედვით</h3><div class="stats" id="dDays" style="margin:0"></div></div>
+    <div class="box">
+      <h3>მოლარეები · ცვლის დახურვა</h3>
+      <p class="note" style="margin-bottom:10px">ჩაწერე დათვლილი ნაღდი და POS ტერმინალის ჯამი (Z-report) — სისტემა აჩვენებს სხვაობას.</p>
+      <div class="scroll"><table><thead><tr><th>მოლარე</th><th class="num">გაყიდვა</th><th class="num">ნაღდი (სისტემა)</th><th class="num">დათვლილი</th><th class="num">ბარათი (სისტემა)</th><th class="num">POS</th><th class="num">სხვაობა</th></tr></thead><tbody id="dCash"></tbody></table></div>
+    </div>
+    <div class="grid2">
+      <div class="box"><h3>ინვაითები · კატეგორიით</h3><div class="scroll"><table><thead><tr><th>კატეგორია</th><th class="num">გაცემული</th><th class="num">მოვიდა</th></tr></thead><tbody id="dInvCat"></tbody></table></div></div>
+      <div class="box"><h3>ინვაითები · მომწვევით</h3><div class="scroll"><table><thead><tr><th>მომწვევი</th><th class="num">გაცემული / ლიმიტი</th><th class="num">მოვიდა</th></tr></thead><tbody id="dInvBy"></tbody></table></div></div>
+    </div>
+    <div class="box"><h3>გაუქმებული გაყიდვები</h3><div class="list" id="dVoids"></div></div>
+    <div class="btns" style="margin-top:20px">
+      <button class="btn ghost" id="exportBtn">CSV ექსპორტი</button>
+      <button class="btn ghost" id="resetBtn">დემო მონაცემების წაშლა</button>
+    </div>
+  </section>
+</main>
+
+<dialog id="qrDlg">
+  <b id="qrName" style="font-size:1.1rem"></b>
+  <p class="note" id="qrMeta"></p>
+  <div class="qr" id="qrBox"></div>
+  <p class="note">რეალურ ვერსიაში QR სტუმარს SMS-ით ან მეილით ეგზავნება.</p>
+  <div class="btns" style="margin-top:12px"><button class="btn ghost" id="qrCopy">კოდის კოპირება</button><button class="btn" onclick="this.closest('dialog').close()">დახურვა</button></div>
+</dialog>
+
+<script src="config.js?v=1796391819"></script>
+<script src="store.js?v=1796391819"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+<script src="door.js?v=1796391819"></script>
+</body>
+</html>

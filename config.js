@@ -130,6 +130,24 @@ window.RHEA = {
   // Set to true once the bank payment + face-control backend is live.
   salesOpen: false,
 
+  // --- Gate / door staff app (door.html) --------------------------------
+  capacity: 7000,                          // max guests on site per day
+  // A Day Pass is valid only on its own day, until 00:00.
+  festivalDays: [
+    { id: "fri", date: "2027-07-23", ka: "პარასკევი · 23 ივლისი", color: "#e0b04a" },
+    { id: "sat", date: "2027-07-24", ka: "შაბათი · 24 ივლისი",   color: "#5aa9e6" },
+    { id: "sun", date: "2027-07-25", ka: "კვირა · 25 ივლისი",    color: "#d46ab0" }
+  ],
+  inviteCategories: ["არტისტი", "არტისტის +1", "პრესა", "პარტნიორი", "სტაფი", "მეგობარი"],
+  // who can invite, and how many guests each may add
+  inviters: [
+    { name: "RHEA team", limit: 120 },
+    { name: "Veldor Agency", limit: 50 },
+    { name: "არტისტები", limit: 60 },
+    { name: "პარტნიორები", limit: 40 }
+  ],
+  doorStaff: ["მოლარე 1", "მოლარე 2", "Face control 1", "Face control 2", "დაცვა · შესასვლელი", "მენეჯერი"],
+
   tiers: [
     // Prices = RHEA 2026 (from Instagram). Update for 2027.
     // status: "on" (can apply) · "soon" · "soldout" · "door" (only at the gate, no online sale)
@@ -142,7 +160,7 @@ window.RHEA = {
     { id: "b2", name: { en: "II Basket", ka: "II კალათა" }, status: "soon",
       note: { en: "Last online basket", ka: "ბოლო ონლაინ კალათა" },
       passes: [ { id: "full", name: { en: "Full Pass · 3 days", ka: "სრული პასი · 3 დღე" }, price: 160 },
-                { id: "day",  name: { en: "24-Hour Pass", ka: "24-საათიანი პასი" }, price: 90 } ] },
+                { id: "day",  name: { en: "Day Pass", ka: "დღის პასი" }, price: 90 } ] },
     { id: "door", name: { en: "Door", ka: "კარზე" }, status: "door",
       note: { en: "Only at the gate, if passes remain", ka: "მხოლოდ შესასვლელთან, თუ პასები დარჩა" },
       passes: [ { id: "full", name: { en: "Full Pass · 3 days", ka: "სრული პასი · 3 დღე" }, price: 200 },

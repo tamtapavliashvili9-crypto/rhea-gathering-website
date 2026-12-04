@@ -52,6 +52,7 @@ window.RheaStore = (() => {
     get: id => read().find(a => a.id === id),
     add(app){ const list = read(); app.id = uid(); app.createdAt = Date.now(); list.unshift(app); return write(list) ? app : null; },
     setStatus(id, idx, status){ const list = read(); const a = list.find(x => x.id === id); if(!a) return; a.holders[idx].status = status; a.holders[idx].reviewedAt = Date.now(); write(list); },
+    setTicket(id, idx, code){ const list = read(); const a = list.find(x => x.id === id); if(!a) return; a.holders[idx].ticket = code; write(list); },
     markPaid(id){ const list = read(); const a = list.find(x => x.id === id); if(!a) return; a.paidAt = Date.now(); write(list); },
     reset(){ write([]); try { localStorage.removeItem(KEY + "-seeded"); } catch(e) {} seed(); },
     seed, normalizeSocial, platformOf, ageOf
