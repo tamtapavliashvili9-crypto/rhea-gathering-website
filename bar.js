@@ -132,7 +132,9 @@ function renderMenu(){
   const m = $("#menu"); m.replaceChildren();
   B.menu.forEach(d => {
     const b = document.createElement("button"); b.className = "drink"; b.type = "button";
-    b.innerHTML = `<b>${esc(d.name)}</b><span>${d.price} ${CUR}</span>` + (cart[d.id] ? `<i>${cart[d.id]}</i>` : "");
+    b.style.setProperty("--c", d.color || "#888");
+    const logo = d.img ? `<img class="logo" src="${esc(d.img)}" alt="">` : `<em class="logo">${d.icon || "🥤"}</em>`;
+    b.innerHTML = `${logo}<b>${esc(d.name)}</b><span>${d.price} ${CUR}</span>` + (cart[d.id] ? `<i>${cart[d.id]}</i>` : "");
     b.addEventListener("click", () => { cart[d.id] = (cart[d.id] || 0) + 1; renderCart(); });
     m.append(b);
   });
@@ -187,7 +189,16 @@ B.comps.forEach(c => {
   $("#comps").append(b);
 });
 const itemsTxt = items => Object.entries(items).map(([id, q]) => `${q}× ${MENU[id].name}`).join(", ");
+function renderTally(){
+  const list = salesOf(curBar(), curDay()), paid = list.filter(s => s.method !== "comp");
+  const cash = sum(paid.filter(s => s.method === "cash"), s => s.total), card = sum(paid.filter(s => s.method === "card"), s => s.total);
+  const drinks = sum(paid, s => sum(Object.values(s.items), q => q)), comps = sum(list.filter(s => s.method === "comp"), s => sum(Object.values(s.items), q => q));
+  $("#tally").innerHTML = `<div class="t-main"><small>${esc(barOf(curBar()).name)} · დღეს შემოვიდა</small><b>${money(cash + card)}</b></div>
+    <div><small>💵 ნაღდი</small><b>${money(cash)}</b></div><div><small>💳 ბარათი</small><b>${money(card)}</b></div>
+    <div><small>სასმელი</small><b>${drinks}</b></div><div><small>უფასო</small><b>${comps}</b></div>`;
+}
 function renderRecent(){
+  renderTally();
   $("#posBarName").textContent = barOf(curBar()).name;
   const box = $("#recent"); box.replaceChildren();
   const list = st.sales.filter(s => s.bar === curBar() && s.day === curDay()).slice(-8).reverse();

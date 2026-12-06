@@ -99,6 +99,16 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .drink b{font-size:1rem;line-height:1.2}
 .drink span{font-size:1.15rem;font-weight:800;color:var(--muted)}
 .drink i{position:absolute;top:8px;right:8px;font-style:normal;min-width:26px;height:26px;border-radius:13px;background:var(--ink);color:#141414;font-weight:800;display:grid;place-items:center;font-size:.85rem;padding:0 6px}
+.drink{border-color:color-mix(in srgb,var(--c) 45%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 22%,var(--card)) 0%,var(--card) 70%)}
+.drink .logo{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:color-mix(in srgb,var(--c) 30%,#000);font-style:normal;font-size:1.6rem;margin-bottom:8px;object-fit:cover;box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 60%,transparent)}
+.drink{min-height:130px}
+.tally{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:8px;margin-bottom:12px}
+.tally>div{background:var(--card);border-radius:14px;padding:10px 12px;min-width:0}
+.tally small{display:block;font-size:.7rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tally b{display:block;font-size:1.05rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tally .t-main{background:var(--ink);color:#141414}
+.tally .t-main small{color:#55534f}
+.tally .t-main b{font-size:1.5rem;letter-spacing:-.02em}
 .cart{position:sticky;top:120px;background:var(--card);border-radius:18px;padding:16px;display:grid;gap:12px}
 .cart .lines{display:flex;flex-wrap:wrap;gap:6px;min-height:34px}
 .cart .lines button{padding:7px 10px;border-radius:9px;background:var(--card2);font-weight:600;font-size:.85rem}
@@ -127,7 +137,7 @@ td.warn{color:var(--amber);font-weight:700}
 td.good{color:var(--green)}
 .cnt{width:90px;text-align:right}
 .w{width:150px}
-@media (max-width:760px){.pos{grid-template-columns:minmax(0,1fr)}.cart{top:auto;bottom:0;z-index:4;padding:12px;gap:8px;box-shadow:0 -10px 30px rgba(0,0,0,.5)}.total{font-size:2rem}.pay .btn{padding:16px 8px}.menu{grid-template-columns:repeat(2,1fr)}.drink{min-height:76px}}
+@media (max-width:760px){.pos{grid-template-columns:minmax(0,1fr)}.cart{top:auto;bottom:0;z-index:4;padding:12px;gap:8px;box-shadow:0 -10px 30px rgba(0,0,0,.5)}.total{font-size:2rem}.pay .btn{padding:16px 8px}.menu{grid-template-columns:repeat(2,1fr)}.drink{min-height:112px}.cart{grid-template-columns:1fr 1fr}.cart>*{grid-column:1/-1}.cart>#undo,.cart>#clear{grid-column:auto;padding:9px;font-size:.85rem}.cart .note{display:none}.comp .btn{padding:8px 2px}.pay .btn{padding:14px 8px}.total{font-size:1.7rem}.toast{bottom:auto;top:14px}.tally{grid-template-columns:repeat(4,1fr)}.tally .t-main{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -156,6 +166,7 @@ td.good{color:var(--green)}
   <section class="view on" id="v-pos">
     <div class="pos">
       <div>
+        <div class="tally" id="tally"></div>
         <div class="menu" id="menu"></div>
         <div class="box" style="margin-top:14px">
           <h3>ბოლო გაყიდვები · <span id="posBarName"></span></h3>
@@ -266,6 +277,6 @@ td.good{color:var(--green)}
 
 </main>
 <div class="toast" id="toast" hidden></div>
-<script src="config.js?v=1796562239"></script>
-<script src="bar.js?v=1796562239"></script>
+<script src="config.js?v=1796565615"></script>
+<script src="bar.js?v=1796565615"></script>
 </body></html>
