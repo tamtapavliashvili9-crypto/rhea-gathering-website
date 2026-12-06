@@ -110,9 +110,14 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .tally .t-main small{color:#55534f}
 .tally .t-main b{font-size:1.5rem;letter-spacing:-.02em}
 .cart{position:sticky;top:120px;background:var(--card);border-radius:18px;padding:16px;display:grid;gap:12px}
-.cart .lines{display:flex;flex-wrap:wrap;gap:6px;min-height:34px}
-.cart .lines button{padding:7px 10px;border-radius:9px;background:var(--card2);font-weight:600;font-size:.85rem}
-.cart .lines button:after{content:" ✕";color:var(--muted)}
+.cart .lines{display:grid;gap:6px;min-height:34px;align-content:start}
+.line{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px;background:var(--card2);border-radius:12px;padding:6px 6px 6px 12px}
+.line .ln{font-weight:600;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.line .lp{color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
+.step{display:flex;align-items:center;gap:4px}
+.step button{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.08);font-size:1.3rem;font-weight:700;line-height:1;touch-action:manipulation}
+.step button:active{background:rgba(255,255,255,.2)}
+.step b{min-width:26px;text-align:center;font-size:1.1rem;font-variant-numeric:tabular-nums}
 .total{font-size:2.6rem;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
 .pay{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pay .btn{padding:22px 10px;font-size:1.15rem;border-radius:16px}
@@ -278,5 +283,5 @@ td.good{color:var(--green)}
 </main>
 <div class="toast" id="toast" hidden></div>
 <script src="config.js?v=1796565615"></script>
-<script src="bar.js?v=1796565615"></script>
+<script src="bar.js?v=1796565702"></script>
 </body></html>

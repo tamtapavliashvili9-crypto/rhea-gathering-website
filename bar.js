@@ -146,9 +146,13 @@ function renderCart(){
   const ids = Object.keys(cart);
   if(!ids.length) L.innerHTML = `<span class="note">დააჭირე სასმელს</span>`;
   ids.forEach(id => {
-    const b = document.createElement("button"); b.type = "button"; b.textContent = `${cart[id]}× ${MENU[id].name}`;
-    b.addEventListener("click", () => { if(--cart[id] <= 0) delete cart[id]; renderCart(); });
-    L.append(b);
+    const m = MENU[id], row = document.createElement("div"); row.className = "line";
+    row.innerHTML = `<span class="ln">${m.icon || ""} ${esc(m.name)}</span><span class="lp">${m.price * cart[id]} ${CUR}</span>
+      <span class="step"><button type="button" data-d="-1" aria-label="ერთით ნაკლები">−</button><b>${cart[id]}</b><button type="button" data-d="1" aria-label="ერთით მეტი">+</button></span>`;
+    row.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+      cart[id] += +b.dataset.d; if(cart[id] <= 0) delete cart[id]; renderCart();
+    }));
+    L.append(row);
   });
   $("#total").textContent = `${cartTotal()} ${CUR}`;
   const empty = !ids.length;
