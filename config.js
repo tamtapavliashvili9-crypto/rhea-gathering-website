@@ -148,6 +148,44 @@ window.RHEA = {
   ],
   doorStaff: ["მოლარე 1", "მოლარე 2", "Face control 1", "Face control 2", "დაცვა · შესასვლელი", "მენეჯერი"],
 
+  // --- Bars (bar.html demo · PLACEHOLDER prices & costs) ---------------
+  bar: {
+    bars: [
+      { id: "b1", name: "ბარი 1", color: "#e0b04a" },
+      { id: "b2", name: "ბარი 2", color: "#5aa9e6" },
+      { id: "b3", name: "ბარი 3", color: "#d46ab0" },
+      { id: "b4", name: "ბარი 4", color: "#7cc58a" } ],
+    float: 200,                       // change money in each drawer at day start
+    // stock: unit = sealed can/bottle counted by piece; ml = spirit/wine bottle,
+    // counted as full sealed bottles + opened bottles weighed (grams).
+    stock: [
+      { id: "beer",   name: "ლუდი 0.5 ქილა",   type: "unit", cost: 2.6, case: 24 },
+      { id: "cider",  name: "სიდრი ქილა",      type: "unit", cost: 3.2, case: 24 },
+      { id: "energy", name: "ენერგეტიკი ქილა", type: "unit", cost: 2.2, case: 24 },
+      { id: "tonic",  name: "ტონიკი ქილა",     type: "unit", cost: 1.4, case: 24 },
+      { id: "cola",   name: "კოლა ქილა",       type: "unit", cost: 1.3, case: 24 },
+      { id: "water",  name: "წყალი 0.5",       type: "unit", cost: 0.6, case: 12 },
+      { id: "lemon",  name: "ლიმონათი",        type: "unit", cost: 1.2, case: 12 },
+      { id: "gin",    name: "ჯინი 0.7",   type: "ml", size: 700, cost: 48, empty: 520, full: 1185 },
+      { id: "vodka",  name: "არაყი 0.7",  type: "ml", size: 700, cost: 30, empty: 500, full: 1165 },
+      { id: "whisky", name: "ვისკი 0.7",  type: "ml", size: 700, cost: 55, empty: 540, full: 1205 },
+      { id: "wine",   name: "ღვინო 0.75", type: "ml", size: 750, cost: 14, empty: 480, full: 1230 } ],
+    menu: [
+      { id: "beer",  name: "ლუდი",              price: 10, uses: { beer: 1 } },
+      { id: "cider", name: "სიდრი",             price: 12, uses: { cider: 1 } },
+      { id: "gt",    name: "ჯინ-ტონიკი",        price: 16, uses: { gin: 50, tonic: 1 } },
+      { id: "wc",    name: "ვისკი-კოლა",        price: 16, uses: { whisky: 50, cola: 1 } },
+      { id: "ve",    name: "არაყი-ენერგეტიკი",  price: 16, uses: { vodka: 50, energy: 1 } },
+      { id: "shot",  name: "შოტი",              price: 8,  uses: { vodka: 40 } },
+      { id: "wine",  name: "ღვინო ჭიქა",        price: 10, uses: { wine: 150 } },
+      { id: "energy",name: "ენერგეტიკი",        price: 8,  uses: { energy: 1 } },
+      { id: "lemon", name: "ლიმონათი",          price: 6,  uses: { lemon: 1 } },
+      { id: "water", name: "წყალი",             price: 4,  uses: { water: 1 } } ],
+    comps: [ { id: "artist", name: "🎤 არტისტი", limit: 40 },
+             { id: "staff",  name: "👕 სტაფი",   limit: 40 },
+             { id: "broken", name: "💥 გატყდა",   limit: 15 } ]   // limit = per bar per day
+  },
+
   showPrices: false,   // false = prices hidden on the site ("Price TBA"); set true once prices are final
   tiers: [
     // Prices = RHEA 2026 (from Instagram). Update for 2027.

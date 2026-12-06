@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RHEA Bar</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Noto+Sans+Georgian:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#141414;--card:#1c1c1c;--card2:#232323;--ink:#f4f3f1;--muted:#9a9894;--line:rgba(244,243,241,.1);--red:#e06c66;--green:#7cc58a;--amber:#e0b04a}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:"DM Sans","Noto Sans Georgian","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;font-size:15px}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.top{position:sticky;top:0;z-index:5;background:rgba(20,20,20,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 16px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700}
+.brand img{height:20px}
+.brand small{color:var(--muted);font-weight:500}
+.demo{font-size:.7rem;font-weight:600;padding:4px 8px;border-radius:7px;background:rgba(255,255,255,.08);color:#cfcdc9}
+.who{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.who label{font-size:.75rem;color:var(--muted)}
+.sel,.inp{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-width:0}
+.sel:focus,.inp:focus{outline:2px solid rgba(244,243,241,.4)}
+.tabs{display:flex;gap:4px;padding:0 12px 10px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;padding:9px 14px;border-radius:10px;font-weight:600;font-size:.88rem;color:var(--muted);background:rgba(255,255,255,.04)}
+.tabs button.on{background:var(--ink);color:#141414}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 90px}
+.view{display:none}.view.on{display:block}
+h2{font-size:1.3rem;letter-spacing:-.01em;margin-bottom:4px}
+.lead{color:var(--muted);font-size:.88rem;margin-bottom:16px;max-width:640px}
+.box{background:var(--card);border-radius:18px;padding:16px;margin-bottom:14px}
+.box h3{font-size:.95rem;margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.form{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f{display:grid;gap:5px}
+.f>span{font-size:.75rem;color:var(--muted);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:9px 12px;border-radius:10px;background:var(--card2);border:1px solid var(--line);font-weight:600;font-size:.88rem}
+.chip.on{background:var(--ink);color:#141414;border-color:var(--ink)}
+.chip[disabled]{opacity:.35;pointer-events:none}
+.btn{padding:12px 16px;border-radius:12px;font-weight:700;background:var(--ink);color:#141414;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:rgba(255,255,255,.07);color:var(--ink)}
+.btn.red{background:rgba(224,108,102,.14);color:var(--red)}
+.btn.green{background:var(--green);color:#10210f}
+.btn[disabled]{opacity:.35;pointer-events:none}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btns .btn{flex:1}
+.note{font-size:.8rem;color:var(--muted)}
+.msg{padding:12px 14px;border-radius:12px;font-weight:600;font-size:.9rem;margin-top:10px}
+.msg.ok{background:rgba(124,197,138,.14);color:var(--green)}
+.msg.no{background:rgba(224,108,102,.14);color:var(--red)}
+.msg.warn{background:rgba(224,176,74,.14);color:var(--amber)}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{color:var(--muted);font-weight:600;font-size:.75rem}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;padding:3px 7px;border-radius:6px;background:rgba(255,255,255,.08)}
+.tag.ok{background:rgba(124,197,138,.16);color:var(--green)}
+.tag.no{background:rgba(224,108,102,.16);color:var(--red)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle;margin-right:5px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border-radius:16px;padding:14px}
+.stat b{display:block;font-size:1.6rem;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat span{font-size:.78rem;color:var(--muted)}
+.meter{height:6px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;background:var(--ink)}
+.list{display:grid;gap:8px}
+.item{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;background:var(--card2)}
+.item .grow{flex:1;min-width:0}
+.item b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item small{color:var(--muted);font-size:.78rem}
+.result{border-radius:18px;padding:20px;text-align:center;margin-top:12px}
+.result.ok{background:rgba(124,197,138,.14)}
+.result.no{background:rgba(224,108,102,.14)}
+.result .big{font-size:2.4rem;line-height:1}
+.result b{display:block;font-size:1.2rem;margin-top:8px}
+.result p{color:var(--muted);font-size:.88rem;margin-top:4px}
+video{width:100%;max-height:300px;border-radius:14px;background:#000;object-fit:cover}
+dialog{margin:auto;border:0;border-radius:20px;background:var(--card);color:var(--ink);padding:20px;max-width:min(360px,calc(100vw - 32px));width:100%}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.qr{background:#fff;border-radius:14px;padding:14px;display:grid;place-items:center;margin:12px 0}
+.empty{color:var(--muted);padding:20px;text-align:center;font-size:.9rem}
+/* --- bar POS --- */
+.pos{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;align-items:start}
+.pos>*{min-width:0}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.drink{position:relative;min-height:92px;border-radius:16px;background:var(--card);border:1px solid var(--line);padding:14px 12px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;transition:transform .08s,background .15s;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.drink:active{transform:scale(.96);background:var(--card2)}
+.drink b{font-size:1rem;line-height:1.2}
+.drink span{font-size:1.15rem;font-weight:800;color:var(--muted)}
+.drink i{position:absolute;top:8px;right:8px;font-style:normal;min-width:26px;height:26px;border-radius:13px;background:var(--ink);color:#141414;font-weight:800;display:grid;place-items:center;font-size:.85rem;padding:0 6px}
+.cart{position:sticky;top:120px;background:var(--card);border-radius:18px;padding:16px;display:grid;gap:12px}
+.cart .lines{display:flex;flex-wrap:wrap;gap:6px;min-height:34px}
+.cart .lines button{padding:7px 10px;border-radius:9px;background:var(--card2);font-weight:600;font-size:.85rem}
+.cart .lines button:after{content:" ✕";color:var(--muted)}
+.total{font-size:2.6rem;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pay .btn{padding:22px 10px;font-size:1.15rem;border-radius:16px}
+.btn.cash{background:var(--green);color:#10210f}
+.btn.card{background:#5aa9e6;color:#0c1d2b}
+.comp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.comp .btn{padding:10px 4px;font-size:.8rem}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--green);color:#10210f;font-weight:800;padding:14px 22px;border-radius:14px;z-index:20;font-size:1.05rem;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.toast.no{background:var(--red);color:#2a0c0b}
+.undo{width:100%}
+.flag{padding:12px 14px;border-radius:12px;margin-bottom:8px;font-size:.88rem}
+.flag b{display:block;margin-bottom:2px}
+.flag.red{background:rgba(224,108,102,.14);color:#f0b1ad}
+.flag.red b{color:var(--red)}
+.flag.amber{background:rgba(224,176,74,.13);color:#ecd29c}
+.flag.amber b{color:var(--amber)}
+.flag.ok{background:rgba(124,197,138,.12);color:var(--green)}
+.hours{display:flex;align-items:flex-end;gap:2px;height:34px;min-width:120px}
+.hours i{flex:1;background:var(--ink);opacity:.75;border-radius:2px 2px 0 0;min-height:1px}
+td.bad{color:var(--red);font-weight:700}
+td.warn{color:var(--amber);font-weight:700}
+td.good{color:var(--green)}
+.cnt{width:90px;text-align:right}
+.w{width:150px}
+@media (max-width:760px){.pos{grid-template-columns:minmax(0,1fr)}.cart{top:auto;bottom:0;z-index:4;padding:12px;gap:8px;box-shadow:0 -10px 30px rgba(0,0,0,.5)}.total{font-size:2rem}.pay .btn{padding:16px 8px}.menu{grid-template-columns:repeat(2,1fr)}.drink{min-height:76px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <div class="brand"><img src="assets/rhea-logo.svg" alt="RHEA"><small>Bar</small></div>
+    <span class="demo">დემო · მონაცემები მხოლოდ ამ ბრაუზერშია</span>
+    <div class="who">
+      <label for="me">მე ვარ</label><select id="me" class="sel"><option value="bartender">ბარმენი</option><option value="manager">მენეჯერი</option></select>
+      <label for="barSel">ბარი</label><select id="barSel" class="sel"></select>
+      <label for="today">დღე</label><select id="today" class="sel"></select>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-v="pos" class="on">ბარი</button>
+    <button data-v="stock" data-mgr>საწყობი</button>
+    <button data-v="close" data-mgr>დღის დახურვა</button>
+    <button data-v="dash" data-mgr>პანელი</button>
+    <button data-v="check" data-mgr>შემოწმება</button>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- POS -->
+  <section class="view on" id="v-pos">
+    <div class="pos">
+      <div>
+        <div class="menu" id="menu"></div>
+        <div class="box" style="margin-top:14px">
+          <h3>ბოლო გაყიდვები · <span id="posBarName"></span></h3>
+          <div class="list" id="recent"></div>
+        </div>
+      </div>
+      <aside class="cart">
+        <div class="lines" id="lines"><span class="note">დააჭირე სასმელს</span></div>
+        <div class="total" id="total">0 ₾</div>
+        <div class="pay">
+          <button class="btn cash" id="payCash" disabled>💵 ნაღდი</button>
+          <button class="btn card" id="payCard" disabled>💳 ბარათი</button>
+        </div>
+        <div>
+          <p class="note" style="margin-bottom:6px">უფასო:</p>
+          <div class="comp" id="comps"></div>
+        </div>
+        <button class="btn ghost undo" id="undo" hidden>↩ ბოლოს გაუქმება <span id="undoT"></span></button>
+        <button class="btn ghost" id="clear" hidden>გასუფთავება</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- STOCK -->
+  <section class="view" id="v-stock">
+    <h2>საწყობი → ბარი</h2>
+    <p class="lead">ბარში მარაგი მხოლოდ აქ ჩაწერით შედის. ქილები ყუთებით ან ცალობით, სპირტი სავსე დახურული ბოთლებით (RHEA-ს სტიკერით).</p>
+    <div class="grid2">
+      <form class="box form" id="moveForm" autocomplete="off">
+        <h3>გადაცემა · <span id="moveBar"></span></h3>
+        <label class="f"><span>პროდუქტი</span><select class="sel" id="moveItem"></select></label>
+        <div class="row">
+          <label class="f"><span id="moveUnitLbl">რაოდენობა</span><input class="inp" id="moveQty" type="number" min="1" inputmode="numeric" required></label>
+          <div class="f"><span>&nbsp;</span><div class="chips" id="moveQuick"></div></div>
+        </div>
+        <button class="btn">ბარს გადაეცა</button>
+        <div id="moveMsg"></div>
+      </form>
+      <div class="box">
+        <h3>დღეს მიღებული · <span id="moveBar2"></span></h3>
+        <div class="list" id="moveList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSE -->
+  <section class="view" id="v-close">
+    <h2>დღის დახურვა · <span id="closeBar"></span></h2>
+    <p class="lead">დღეში ერთხელ. დახურულ ქილებს და სავსე ბოთლებს ითვლი, გახსნილ ბოთლებს სასწორზე აწონი (გრამი, მძიმით გამოყოფილი). სისტემა თავად ადარებს გაყიდულს.</p>
+    <div class="grid2">
+      <div class="box">
+        <h3>ნაღდის აღება ბარიდან (ღამის განმავლობაში)</h3>
+        <form class="btns" id="pickForm" autocomplete="off">
+          <input class="inp" id="pickAmt" type="number" min="1" inputmode="numeric" placeholder="თანხა ₾" style="flex:1">
+          <button class="btn" style="flex:none">აიღე</button>
+        </form>
+        <div class="list" id="pickList" style="margin-top:10px"></div>
+      </div>
+      <div class="box" id="cashBox"></div>
+    </div>
+    <form class="box" id="closeForm" autocomplete="off">
+      <h3>მარაგის დათვლა</h3>
+      <div class="scroll"><table id="countTbl"></table></div>
+      <div class="row" style="margin-top:14px">
+        <label class="f"><span>დათვლილი ნაღდი ყუთში ₾</span><input class="inp" id="cashCounted" type="number" min="0" inputmode="numeric" required></label>
+        <label class="f"><span>POS ტერმინალის დღის ჯამი ₾</span><input class="inp" id="posTotal" type="number" min="0" inputmode="decimal" required></label>
+      </div>
+      <button class="btn" style="margin-top:12px;width:100%">დახურვა და შედარება</button>
+    </form>
+    <div class="box" id="closeResult" hidden></div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section class="view" id="v-dash">
+    <h2>პანელი · <span id="dashDay"></span></h2>
+    <p class="lead">ყველა ბარი ერთად. წითელი = ჩასახედია.</p>
+    <div class="stats" id="dStats"></div>
+    <div class="box"><h3>გაფრთხილებები</h3><div id="dFlags"></div></div>
+    <div class="box"><h3>ბარები</h3><div class="scroll"><table id="dBars"></table></div></div>
+    <div class="grid2">
+      <div class="box"><h3>სასმლები</h3><div class="scroll"><table id="dDrinks"></table></div></div>
+      <div class="box"><h3>მარაგის სხვაობა (დახურული ბარები)</h3><div class="scroll"><table id="dStock"></table></div></div>
+    </div>
+    <div class="box">
+      <h3>დემო</h3>
+      <p class="note" style="margin-bottom:10px">ერთი ღამის სიმულაცია 4 ბარზე, რომ პანელი სავსე ნახო. ბარ 3-ში ნაღდის ნაწილს ღილაკის გარეშე იღებენ — ნახე, როგორ ჩანს.</p>
+      <div class="btns"><button class="btn ghost" id="simBtn">ღამის სიმულაცია</button><button class="btn ghost" id="csvBtn">CSV</button><button class="btn red" id="resetBtn">ყველაფრის წაშლა</button></div>
+    </div>
+  </section>
+
+  <!-- MYSTERY SHOPPER -->
+  <section class="view" id="v-check">
+    <h2>საიდუმლო მყიდველი</h2>
+    <p class="lead">შენი ადამიანი ყიდულობს ნაღდით და გწერს: ბარი, დრო, სასმელი. აქ ამოწმებ — ჩაიწერა თუ არა.</p>
+    <div class="grid2">
+      <form class="box form" id="chkForm" autocomplete="off">
+        <div class="row">
+          <label class="f"><span>ბარი</span><select class="sel" id="chkBar"></select></label>
+          <label class="f"><span>დრო</span><input class="inp" id="chkTime" type="time" required></label>
+        </div>
+        <label class="f"><span>სასმელი</span><select class="sel" id="chkDrink"></select></label>
+        <button class="btn">შემოწმება</button>
+        <div id="chkOut"></div>
+      </form>
+      <div class="box"><h3>შემოწმებების ისტორია</h3><div class="list" id="chkLog"></div></div>
+    </div>
+  </section>
+
+</main>
+<div class="toast" id="toast" hidden></div>
+<script src="config.js?v=1796562239"></script>
+<script src="bar.js?v=1796562239"></script>
+</body></html>
