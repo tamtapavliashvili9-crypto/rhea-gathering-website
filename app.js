@@ -43,7 +43,7 @@ const KA = {
   "co.email":"ელ-ფოსტა","co.phone":"მობილური (SMS ვერიფიკაცია)","co.terms":"ვეთანხმები წესებს და კონფიდენციალურობის პოლიტიკას","co.sendcode":"კოდის გაგზავნა",
   "co.s3":"დაადასტურე ნომერი","co.s3d":"შეიყვანე 4-ნიშნა კოდი, გაგზავნილი ნომერზე","co.democode":"დემო კოდი:","co.verify":"დადასტურება და გადახდა",
   "co.s4":"გადახდა","co.s4d":"გადამისამართდები ბანკის დაცულ გვერდზე.","co.done":"შენ შიგნით ხარ.","co.sent":"ბილეთები ელ-ფოსტაზეც გამოგეგზავნა.",
-  "_name":"სახელი და გვარი","_id":"პირადი ნომერი / პასპორტი","_dob":"დაბადების თარიღი","_ticket":"ბილეთი","_buy":"ყიდვა","_onsale":"იყიდება","_door":"მხოლოდ კარზე","_soldout":"გაყიდულია","_soon":"მალე",
+  "_name":"სახელი და გვარი","_id":"პირადი ნომერი / პასპორტი","_dob":"დაბადების თარიღი","_ticket":"ბილეთი","_buy":"ყიდვა","_onsale":"იყიდება","_door":"მხოლოდ კარზე","_soldout":"გაყიდულია","_soon":"მალე","_price_tba":"ფასი მალე",
   "_err_fields":"გთხოვ, შეავსო ყველა ველი სწორად.","_err_age":"ყველა მფლობელი უნდა იყოს 18+.","_err_terms":"დაეთანხმე წესებს.","_err_otp":"კოდი არასწორია.",
   "_dates_soon":"თარიღები მალე","_lineup":"ლაინაპი","_tickets":"ბილეთები","_get":"ბილეთის ყიდვა","_more":"მეტის ნახვა",
   "_hours":"48 საათი · 2 სცენა","_island":"ანაკლიის კუნძული","_archive":"არქივი","_upcoming":"მომავალი","_videos":"ვიდეოები","_watch":"ნახე","_about":"RHEA-ს შესახებ",
@@ -63,7 +63,7 @@ const KA = {
   "_st_ok_t":"დადასტურდა","_st_ok_d":"გადაიხადე 48 საათში, რომ ბილეთები შენზე დარჩეს.","_st_no_t":"სამწუხაროდ, ამჯერად ვერა","_st_no_d":"განაცხადი ვერ დადასტურდა. თანხა არ ჩამოგეჭრა.",
   "_st_paid_t":"გადახდილია","_st_paid_d":"ბილეთები გამოგზავნილია ელ-ფოსტაზე.","_pay_now":"გადახდა"
 };
-const EN = {"_name":"Full name","_id":"Personal ID / passport no.","_dob":"Date of birth","_ticket":"Ticket","_buy":"BUY","_onsale":"On sale","_door":"At the gate","_soldout":"Sold out","_soon":"Soon",
+const EN = {"_name":"Full name","_id":"Personal ID / passport no.","_dob":"Date of birth","_ticket":"Ticket","_buy":"BUY","_onsale":"On sale","_door":"At the gate","_soldout":"Sold out","_soon":"Soon","_price_tba":"Price TBA",
   "_err_fields":"Please fill in every field correctly.","_err_age":"Every ticket holder must be 18+.","_err_terms":"Please accept the terms.","_err_otp":"That code is not correct.",
   "_dates_soon":"Dates soon","_lineup":"Lineup","_tickets":"Tickets","_get":"Get tickets","_more":"Read more",
   "_hours":"48 hours · 2 stages","_island":"Anaklia Island","_archive":"Archive","_upcoming":"Upcoming","_videos":"Videos","_watch":"Watch","_about":"About RHEA",
@@ -462,7 +462,7 @@ function renderTiers(){
     $(".tier__state", row).textContent = closed ? t("_soon") : on ? t("_onsale") : tr.status === "soldout" ? t("_soldout") : tr.status === "door" ? t("_door") : t("_soon");
     tr.passes.forEach(ps => {
       const r = document.createElement("div"); r.className = "pass";
-      r.innerHTML = `<span class="pass__name"></span><span class="pass__price">${ps.price} ${C.currency}</span>`;
+      r.innerHTML = `<span class="pass__name"></span><span class="pass__price">${C.showPrices === false ? t("_price_tba") : ps.price + " " + C.currency}</span>`;
       $(".pass__name", r).textContent = L(ps.name);
       if(on){
         const btn = document.createElement("button"); btn.className = "tier__btn"; btn.textContent = t("_buy");

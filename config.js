@@ -148,6 +148,7 @@ window.RHEA = {
   ],
   doorStaff: ["მოლარე 1", "მოლარე 2", "Face control 1", "Face control 2", "დაცვა · შესასვლელი", "მენეჯერი"],
 
+  showPrices: false,   // false = prices hidden on the site ("Price TBA"); set true once prices are final
   tiers: [
     // Prices = RHEA 2026 (from Instagram). Update for 2027.
     // status: "on" (can apply) · "soon" · "soldout" · "door" (only at the gate, no online sale)
